@@ -1,0 +1,587 @@
+/* ── RESET ── */
+/* Removes browser default spacing and makes sizing consistent */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── COLOUR PALETTE ── */
+/* We define all colours as variables so we only have to change them in one place */
+:root {
+  --cream:    #FAF6EE;   /* page background */
+  --sand:     #F0E6D2;   /* alternate section background */
+  --linen:    #E8D9C0;   /* borders and dividers */
+  --latte:    #A07850;   /* accent colour */
+  --espresso: #3D2B1F;   /* main text */
+  --mocha:    #6B4A30;   /* secondary text */
+  --muted:    #9A8270;   /* labels and hints */
+  --card:     #F5EFE3;   /* card backgrounds */
+}
+
+/* ── BASE STYLES ── */
+html {
+  scroll-behavior: smooth; /* makes nav links scroll smoothly */
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--espresso);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden; /* prevents horizontal scroll */
+}
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3 {
+  font-family: 'Cormorant Garant', serif;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--espresso);
+}
+
+h1 { font-size: clamp(3.5rem, 9vw, 8rem); font-weight: 300; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.3rem; font-weight: 500; }
+
+p  { color: var(--mocha); }
+a  { text-decoration: none; color: var(--espresso); }
+
+/* ── SECTIONS ── */
+section {
+  padding: 6rem 5vw;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 5vw;
+  background: rgba(250, 246, 238, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+nav.scrolled {
+  border-color: var(--linen);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--espresso);
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  gap: 2.4rem;
+  list-style: none;
+}
+
+nav ul a {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mocha);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav ul a:hover {
+  color: var(--espresso);
+}
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 7rem;
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latte);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: var(--latte);
+}
+
+.hero-name {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--espresso);
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--latte);
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+  margin: 1.8rem 0 3rem;
+  max-width: 540px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 1.8rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.25s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  background: var(--mocha);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--espresso);
+  border: 1px solid var(--linen);
+}
+
+.btn-outline:hover {
+  border-color: var(--espresso);
+}
+
+/* ── SCROLL INDICATOR ── */
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 5vw;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--linen);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { width: 2.5rem; opacity: 1; }
+  50%       { width: 4rem;   opacity: 0.4; }
+}
+/* ── DRAW DIVIDER ── */
+/* This is the line that animates across the page as you scroll */
+.draw-divider {
+  width: 0;
+  height: 1px;
+  background: var(--linen);
+  margin: 0 0 4rem;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.draw-divider.visible {
+  width: 100%;
+}
+
+/* ── SECTION LABELS ── */
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latte);
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--espresso);
+  margin-bottom: 1rem;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.about-bio p {
+  color: var(--mocha);
+  font-size: 1.05rem;
+  margin-bottom: 1.2rem;
+}
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.detail-item {
+  border-top: 1px solid var(--linen);
+  padding-top: 1.2rem;
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.detail-value {
+  font-size: 0.95rem;
+  color: var(--espresso);
+}
+
+/* ── FADE UP ANIMATION ── */
+/* Elements start invisible and slide up when they scroll into view */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── SKILLS ── */
+#skills {
+  background: var(--sand);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.skill-card {
+  background: var(--cream);
+  border: 1px solid var(--linen);
+  border-radius: 4px;
+  padding: 1.6rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(61, 43, 31, 0.08);
+}
+
+.skill-category {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latte);
+  margin-bottom: 0.7rem;
+}
+
+.skill-name {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 0.7rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.65rem;
+  background: var(--linen);
+  color: var(--mocha);
+  border-radius: 100px;
+}
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.8rem;
+  margin-top: 3rem;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--linen);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(61, 43, 31, 0.1);
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garant', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: rgba(160, 120, 80, 0.35);
+  font-style: italic;
+  border-bottom: 1px solid var(--linen);
+}
+
+.project-thumb.t1 { background: #EDE0CC; }
+.project-thumb.t2 { background: #E2D5BE; }
+.project-thumb.t3 { background: #D9CABB; }
+
+.project-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-type {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latte);
+  margin-bottom: 0.5rem;
+}
+
+.project-name {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 0.6rem;
+}
+
+.project-desc {
+  font-size: 0.88rem;
+  color: var(--mocha);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.2rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-link {
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linen);
+  padding-bottom: 1px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.project-link:hover {
+  border-color: var(--espresso);
+  color: var(--latte);
+}
+/* ── EDUCATION ── */
+#education {
+  background: var(--sand);
+}
+
+.edu-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3rem;
+}
+
+.edu-item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 2.5rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--linen);
+}
+
+.edu-item:last-child {
+  border-bottom: 1px solid var(--linen);
+}
+
+.edu-year {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-top: 0.2rem;
+  letter-spacing: 0.05em;
+}
+
+.edu-degree {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 0.2rem;
+}
+
+.edu-institution {
+  font-size: 0.85rem;
+  color: var(--latte);
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+.edu-note {
+  font-size: 0.88rem;
+  color: var(--mocha);
+  line-height: 1.65;
+}
+/* ── CONTACT ── */
+#contact {
+  text-align: center;
+}
+
+#contact .section-title em {
+  font-style: italic;
+  font-family: 'Cormorant Garant', serif;
+  font-weight: 300;
+}
+
+.contact-sub {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 3rem;
+}
+
+.contact-email {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--espresso);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linen);
+  padding-bottom: 2px;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+  margin-bottom: 3rem;
+}
+
+.contact-email:hover {
+  color: var(--latte);
+  border-color: var(--latte);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.social-link {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.social-link:hover {
+  color: var(--espresso);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 1.8rem 5vw;
+  border-top: 1px solid var(--linen);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .about-grid          { grid-template-columns: 1fr; gap: 2.5rem; }
+  .edu-item            { grid-template-columns: 1fr; gap: 0.5rem; }
+  nav ul               { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up       { opacity: 1; transform: none; transition: none; }
+  .draw-divider  { width: 100%; transition: none; }
+  .scroll-line   { animation: none; }
+}
